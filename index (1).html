@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>غيث زريق</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;600&family=Tajawal:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--bg:#fff;--ink:#14161a;--soft:#666b73;--line:#14161a1f;--gold:#8a6d3b;--flake:#9aa9bd}
+:root[data-theme=dark]{--bg:#000;--ink:#f3efe8;--soft:#a29d94;--line:#f3efe826;--gold:#d3b57c;--flake:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{font-family:Tajawal,system-ui,sans-serif;font-weight:300;font-size:1.1rem;line-height:1.9;background:var(--bg);color:var(--ink);transition:background .5s,color .5s}
+h1,h2,h3{font-family:'Cormorant Garamond',Amiri,serif;font-weight:400;line-height:1.4}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.75}
+nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;align-items:center;padding:14px;background:var(--bg);border-bottom:1px solid var(--line)}
+nav a,button,select{font:inherit;font-size:1rem;color:var(--ink);background:none;border:0;text-decoration:none;cursor:pointer}
+select option{background:var(--bg)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+main{max-width:640px;margin:auto;padding:0 28px}
+header{min-height:82vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.ava{width:120px;height:120px;border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:10px;border-radius:50%;display:grid;place-items:center;font-size:48px;color:var(--gold);margin-bottom:20px}
+h1{font-size:clamp(2.8rem,13vw,5rem)}
+header p,p{color:var(--soft)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:2.2rem;color:var(--gold);margin-bottom:28px}
+h3{font-size:1.6rem}
+.tile{display:flex;align-items:center;gap:18px;width:100%;padding:20px 0;border-bottom:1px solid var(--line)!important;font-size:1.25rem;text-align:start;color:var(--ink);text-decoration:none;transition:padding .3s,color .3s}
+.tile:hover,.tile:active{color:var(--gold);padding-inline-start:10px}
+.tile b{font-size:1.4rem;filter:grayscale(1)}
+.tile p{margin-inline-start:auto;font-size:.95rem;direction:ltr}
+.ctl{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center;padding:30px 0;border-top:1px solid var(--line);font-size:1rem}
+input{accent-color:var(--gold)}
+footer{text-align:center;padding:30px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+
+body{background:radial-gradient(600px circle at var(--mx,50%) var(--my,20%),color-mix(in srgb,var(--gold) 14%,transparent),transparent 70%) fixed,var(--bg)}
+nav{top:10px;width:max-content;max-width:calc(100% - 20px);margin:10px auto 0;border:1px solid var(--line);border-radius:40px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(16px);padding:8px 20px}
+nav a{border-bottom:1px solid transparent}
+nav a.on{color:var(--gold);border-color:var(--gold)}
+main{max-width:1040px}
+header{position:relative;min-height:88vh}
+h1{font-weight:600;background:linear-gradient(100deg,var(--ink) 30%,var(--gold) 50%,var(--ink) 70%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 8px;animation:sh 7s linear infinite}
+@keyframes sh{to{background-position:-250% 0}}
+.ava{width:150px;height:150px;overflow:hidden;box-shadow:0 0 70px color-mix(in srgb,var(--gold) 35%,transparent)}
+.ava img{width:100%;height:100%;object-fit:cover}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.cta a{padding:10px 30px;border-radius:40px;border:1px solid var(--gold);color:var(--ink);text-decoration:none}
+.cta a:first-child{background:var(--gold);color:var(--bg);font-weight:500}
+section{display:grid;gap:8px 48px;padding:90px 0}
+@media(min-width:760px){section{grid-template-columns:240px 1fr}}
+h2{font-size:2.6rem}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.tile,article{position:relative;border:1px solid var(--line)!important;border-radius:4px 28px;background:linear-gradient(150deg,color-mix(in srgb,var(--ink) 6%,transparent),transparent);padding:26px}
+.tile{flex-direction:column;align-items:flex-start;gap:6px;transition:transform .3s,border-color .3s}
+.tile:hover,.tile:active{padding-inline-start:26px;transform:translateY(-6px);border-color:var(--gold)!important}
+.tile b{width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;margin-bottom:12px}
+.tile p{margin:0}
+article p{font-size:1.2rem}
+section>*{min-width:0}
+.js section{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.js section.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){h1{animation:none}.js section{opacity:1;transform:none}}
+.grid:empty::after{content:"• • •";color:var(--soft)}
+
+:root[data-theme=dark]{--bg:#030a14;--gold:#f2c969}
+header{min-height:92vh;gap:26px;padding:30px 0}
+header:before,header:after{content:"";position:absolute;top:-90px;left:50%;width:140px;height:110%;margin-left:-70px;background:linear-gradient(color-mix(in srgb,var(--gold) 45%,transparent),transparent 85%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transform-origin:top;animation:beam 7s ease-in-out infinite alternate;z-index:-1;filter:blur(8px);opacity:.5}
+header:after{animation-delay:-7s}
+@keyframes beam{from{transform:rotate(32deg)}to{transform:rotate(-6deg)}}
+header:after{animation-name:beam2}
+@keyframes beam2{from{transform:rotate(-32deg)}to{transform:rotate(6deg)}}
+#scene{perspective:1000px;width:min(300px,82vw);filter:drop-shadow(0 25px 35px #0009) drop-shadow(0 0 30px #f2c96955)}
+#card{display:grid;aspect-ratio:5/7.2;transform-style:preserve-3d;transition:transform .7s;cursor:pointer;transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--flip,0deg)))}
+#card.flip{--flip:180deg}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:30px;color:#2b1c00;clip-path:polygon(12% 0,88% 0,100% 9%,100% 84%,50% 100%,0 84%,0 9%);background:linear-gradient(115deg,transparent 40%,#fff9 50%,transparent 60%) 0 0/300% 100%,linear-gradient(160deg,#fff0b8,#e0ad3e 45%,#8f6514 75%,#f6d57c);animation:shine 5s linear infinite}
+@keyframes shine{from{background-position:150% 0,0 0}to{background-position:-150% 0,0 0}}
+.back{transform:rotateY(180deg)}
+.back p{color:#2b1c00;font-weight:500;font-size:1.05rem;text-align:center}
+.face .ava{margin:0;color:#f6d57c;background:#171003;border:3px solid #fff0b8;outline-color:#2b1c0055;box-shadow:none;animation:none}
+.face h1{font-size:2.5rem;background:none;color:#2b1c00;text-shadow:0 1px #fff8;animation:none}
+.sport{display:flex;gap:22px;font-size:1.7rem;border-top:2px solid #2b1c0055;padding-top:12px}
+h2{font-size:3rem;font-weight:600}
+@media(prefers-reduced-motion:reduce){header:before,header:after,.face{animation:none}}
+html{overflow-x:clip}body{overflow-x:clip}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+body{background:radial-gradient(700px at 50% 0,color-mix(in srgb,var(--gold) 14%,transparent),transparent 70%),var(--bg)}
+nav{position:fixed;top:auto;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 16px));margin:0;flex-wrap:nowrap;justify-content:space-around;gap:2px;padding:6px;backdrop-filter:none;background:var(--bg)}
+nav a{display:flex;flex-direction:column;align-items:center;font-size:.75rem;line-height:1.5;padding:4px 8px;border:0;border-radius:24px;transition:background .3s,color .3s}
+nav a.on{background:color-mix(in srgb,var(--gold) 18%,transparent)}
+nav select{font-size:.8rem;width:64px}
+footer{padding-bottom:110px}
+#scene{filter:none}
+.face{box-shadow:none;animation:none;background:linear-gradient(160deg,#fff0b8,#e0ad3e 45%,#8f6514 75%,#f6d57c)}
+header:before,header:after{filter:none;opacity:.3;will-change:transform}
+#card{transition:transform .5s ease-out}
+.sport{font-size:1rem;gap:8px;border:0}
+.sport span{padding:4px 16px;border-radius:30px;background:#171003;color:#f6d57c}
+.tile,article{backdrop-filter:none}
+.ctl button{display:flex;align-items:center;gap:6px}
+#top{position:absolute;top:12px;inset-inline-end:14px;z-index:11;display:flex;gap:10px;align-items:center}
+.sport{flex-wrap:wrap;padding:0;align-items:center}
+canvas{opacity:.4}
+.hint{color:var(--gold);font-weight:500;margin-bottom:-12px}
+.hint::after{content:"";display:block;width:8px;height:8px;margin:2px auto 0;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.apps{display:flex;gap:12px}
+.apps a{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#171003;color:#f6d57c;font-size:1.4rem;transition:transform .2s}
+.apps a:active,.apps a:hover{transform:scale(1.12)}
+#card.flip .apps{visibility:hidden}
+.iam{color:#2b1c00;font-weight:500;font-size:1.3rem;margin-bottom:-14px;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<nav>
+<a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span data-t="about"></span></a><a href="#games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 4 9c-2 3-4-1-5-1H8c-1 0-3 4-5 1A5 5 0 0 1 7 7zM8 10v4M6 12h4M16 12h.1"/></svg><span data-t="games"></span></a><a href="#social"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l4-4M9 7l2-2a4 4 0 0 1 6 6l-2 2M15 17l-2 2a4 4 0 0 1-6-6l2-2"/></svg><span data-t="social"></span></a><a href="#posts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg><span data-t="posts"></span></a><a href="#hobbies"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg><span data-t="hobbies"></span></a>
+
+
+</nav>
+<div id="top"><select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="es">Español</option><option value="zh">中文</option><option value="ru">Русский</option><option value="pt">Português</option></select><button id="theme" aria-label="Theme"></button></div>
+<main>
+<header>
+<p data-t="hello"></p>
+<div class="hint" data-t="tap"></div>
+<div id="scene"><div id="card" role="button" tabindex="0" aria-label="flip">
+<div class="face"><div class="iam" data-t="iam"></div><h1 id="name"></h1></div>
+<div class="face back"><p data-t="bio"></p></div>
+</div></div>
+</header>
+<section id="about"><h2 data-t="about"></h2><article><p data-t="full"></p></article></section>
+<section id="games"><h2 data-t="games"></h2><div class="grid" id="gl"></div></section>
+<section id="social"><h2 data-t="social"></h2><div class="grid" id="sl"></div></section>
+<section id="posts"><h2 data-t="posts"></h2><article><h3 data-t="ptitle"></h3><p data-t="pbody"></p></article></section>
+<section id="hobbies"><h2 data-t="hobbies"></h2><div class="sport"><span data-t="foot1"></span><span data-t="swim"></span></div></section>
+<div class="ctl">
+<button id="toggle" aria-label="snow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3 7l18 10M3 17L21 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg></button>
+
+<button id="storm" data-t="storm"></button>
+</div>
+</main>
+<footer id="foot"></footer>
+<script>
+/* ===== عدّل من هنا ===== */
+const ME={name:"غيث زريق"};
+/* [الأيقونة, الاسم, الرابط أو اسم الحساب/ID] */
+const GAMES=[["fa-solid fa-chess-knight","Chess.com","https://www.chess.com/member/gaith2011"]];
+const SOCIAL=[["fa-brands fa-facebook-f","Facebook","https://www.facebook.com/share/155wKz5MxSv/"],
+["fa-brands fa-instagram","Instagram","https://www.instagram.com/gaith____7"],
+["fa-brands fa-discord","Discord","https://discord.gg/nYsQmPAY"],
+["fa-brands fa-github","GitHub","https://github.com/dawrina00-rgb"]];
+
+const KEYS=["about","games","social","posts","hello","bio","ptitle","pbody","amount","storm","copied","foot1","swim","hobbies","tap","full","iam"];
+const T={
+ar:["عني","ألعابي","حساباتي","تدويناتي","أهلاً وسهلاً بمدونتي","أهلاً، أنا غيث من ريف إدلب. طالب أول ثانوي علمي، بحب تحدي الملعب وهدوء المي: كرة القدم والسباحة، ولما بدي شغّل عقلي بلعب شطرنج.","أول تدوينة","أهلاً فيكم، هون رح أنشر أخباري.","كمية الثلج","عاصفة","تم النسخ","كرة القدم","السباحة","هواياتي","انقر هنا"],
+en:["About me","My games","My accounts","Posts","Welcome to my blog","Hi, I’m Ghaith from the Idlib countryside, a first-year secondary science student. I love the challenge of the pitch and the calm of the water: football and swimming, plus chess when I want to think.","First post","Hello, I will share my news here.","Snow amount","Storm","Copied","Football","Swimming","Hobbies","Tap here"],
+es:["Sobre mí","Mis juegos","Mis cuentas","Entradas","Bienvenidos a mi blog","Hola, soy Ghaith, de la zona rural de Idlib, estudiante de primero de bachillerato científico. Me encantan el reto del campo y la calma del agua: fútbol y natación, y ajedrez para pensar.","Primera entrada","Hola, aquí compartiré mis noticias.","Cantidad de nieve","Tormenta","Copiado","Fútbol","Natación","Aficiones","Toca aquí"],
+zh:["关于我","我的游戏","我的账号","文章","欢迎来到我的博客","大家好，我是 Ghaith，来自伊德利卜乡村，高一理科生。我喜欢球场上的挑战，也喜欢水中的宁静：踢足球、游泳，想动脑时就下国际象棋。","第一篇文章","大家好，我会在这里分享我的动态。","雪量","暴风雪","已复制","足球","游泳","爱好","点击这里"],
+ru:["Обо мне","Мои игры","Мои аккаунты","Записи","Добро пожаловать в мой блог","Привет, я Гайс из сельской местности Идлиба, учусь в первом классе старшей школы, естественно-научное направление. Люблю азарт поля и спокойствие воды: футбол и плавание, а чтобы подумать — шахматы.","Первая запись","Привет! Здесь я буду делиться новостями.","Количество снега","Метель","Скопировано","Футбол","Плавание","Хобби","Нажми здесь"],
+pt:["Sobre mim","Meus jogos","Minhas contas","Publicações","Bem-vindo ao meu blog","Olá, sou o Ghaith, do interior de Idlib, estudante do primeiro ano do ensino médio científico. Adoro o desafio do campo e a calma da água: futebol e natação, e xadrez para pensar.","Primeira publicação","Olá, vou compartilhar minhas novidades aqui.","Quantidade de neve","Nevasca","Copiado","Futebol","Natação","Hobbies","Toque aqui"]};
+for(const [l,v] of Object.entries({"ar": "أنا غيث، من ريف إدلب. أتابع دراستي في الصف الأول الثانوي العلمي. أسعى دائماً إلى التفوق والتميز في حياتي الدراسية والشخصية. أحب اكتشاف الأشياء الجديدة والتعرف على مجالات مختلفة. أهتم بالتكنولوجيا والابتكار وأحب خوض التجارب الجديدة. أحمل في داخلي طموحات كبيرة وأحلاماً أسعى لتحقيقها. وأتطلع إلى مستقبل أكون فيه شخصاً ناجحاً ومؤثراً في مجتمعي.", "en": "I’m Ghaith, from the Idlib countryside. I’m in the first year of secondary school, scientific branch. I always strive to excel in my studies and my personal life. I love discovering new things and exploring different fields. I’m interested in technology and innovation and enjoy new experiences. I have big ambitions and dreams that I’m working to achieve, and I look forward to a future where I am successful and make a difference in my community.", "es": "Soy Ghaith, de la zona rural de Idlib. Estudio primero de bachillerato científico. Siempre busco destacar en los estudios y en mi vida personal. Me encanta descubrir cosas nuevas y conocer distintos campos. Me interesan la tecnología y la innovación y disfruto de las experiencias nuevas. Tengo grandes ambiciones y sueños que quiero cumplir, y aspiro a ser una persona de éxito que aporte a mi comunidad.", "zh": "我是 Ghaith，来自伊德利卜乡村，目前读高一理科。我一直努力在学业和生活中做到优秀。我喜欢发现新事物，了解不同的领域。我关注科技与创新，乐于尝试新体验。我心怀远大的抱负和梦想，并努力去实现它们，期待将来成为一个成功、对社会有影响力的人。", "ru": "Я Гайс из сельской местности Идлиба. Учусь в первом классе старшей школы на естественно-научном направлении. Всегда стремлюсь быть лучшим в учёбе и в жизни. Люблю открывать новое и знакомиться с разными сферами. Интересуюсь технологиями и инновациями, люблю новый опыт. У меня большие цели и мечты, и я хочу в будущем стать успешным человеком, приносящим пользу обществу.", "pt": "Sou o Ghaith, do interior de Idlib. Estou no primeiro ano do ensino médio científico. Procuro sempre me destacar nos estudos e na vida pessoal. Adoro descobrir coisas novas e conhecer diferentes áreas. Interesso-me por tecnologia e inovação e gosto de novas experiências. Tenho grandes ambições e sonhos que quero realizar, e espero ser uma pessoa de sucesso que faça diferença na minha comunidade."})){T[l][KEYS.indexOf('full')]=v}
+for(const [l,v] of Object.entries({"ar": "أنا غيث، من ريف إدلب. أسعى دائماً للتميز، وأحب التكنولوجيا وخوض التجارب الجديدة، وطموحاتي كبيرة.", "en": "I’m Ghaith, from the Idlib countryside. I always aim to excel, love technology and new experiences, and dream big.", "es": "Soy Ghaith, de la zona rural de Idlib. Busco destacar, me encantan la tecnología y las experiencias nuevas, y sueño en grande.", "zh": "我是 Ghaith，来自伊德利卜乡村。我追求卓越，热爱科技和新体验，志向远大。", "ru": "Я Гайс из сельской местности Идлиба. Стремлюсь быть лучшим, люблю технологии и новый опыт, мечтаю о большом.", "pt": "Sou o Ghaith, do interior de Idlib. Busco me destacar, adoro tecnologia e novas experiências, e sonho alto."})){T[l][KEYS.indexOf('bio')]=v}
+["ar","en","es","zh","ru","pt"].forEach((l,i)=>T[l][KEYS.indexOf("iam")]=["مرحباً، أنا","Welcome, I’m","Bienvenidos, soy","欢迎大家，我是","Добро пожаловать, я","Bem-vindos, eu sou"][i]);
+/* ===== لا حاجة للتعديل تحت ===== */
+const $=id=>document.getElementById(id);
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const load=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
+let lang=load("lang","ar");
+const t=k=>T[lang][KEYS.indexOf(k)];
+function setLang(l){lang=l;save("lang",l);const h=document.documentElement;h.lang=l;h.dir=l=="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));$("lang").value=l}
+function setTheme(m){document.documentElement.dataset.theme=m;$("theme").innerHTML='<svg viewBox="0 0 24 24"><path d="'+(m=="dark"?"M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5":"M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z")+'"/></svg>';save("theme",m)}
+$("lang").onchange=e=>setLang(e.target.value);
+$("theme").onclick=()=>setTheme(document.documentElement.dataset.theme=="dark"?"light":"dark");
+function tiles(box,list){list.forEach(([i,n,v])=>{const link=v.startsWith("http"),el=document.createElement(link?"a":"button");
+el.className="tile";const b=document.createElement("b");const g=document.createElement("i");g.className=i;b.append(g);el.append(b,n);
+if(link){el.href=v;el.target="_blank";el.rel="noopener"}else{const s=document.createElement("p");s.textContent=v;el.append(s);
+el.onclick=()=>navigator.clipboard.writeText(v).then(()=>{s.textContent=t("copied")+" ✓";setTimeout(()=>s.textContent=v,1200)})}
+box.append(el)})}
+tiles($("gl"),GAMES);tiles($("sl"),SOCIAL);
+$("name").textContent=ME.name;$("foot").textContent="© "+new Date().getFullYear()+" "+ME.name;
+setLang(lang);setTheme(load("theme","dark"));
+
+/* ===== الثلج ===== */
+const c=$("snow"),x=c.getContext("2d");let W,H,flakes=[],wind=0,target=0,storm=0;
+let on=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+const flake=(px,py)=>({x:px??Math.random()*W,y:py??Math.random()*H,r:1+Math.random()*3.5,p:Math.random()*7,vx:0,vy:0,extra:px!=null});
+function size(){W=c.width=innerWidth;H=c.height=innerHeight}
+function fill(){flakes=Array.from({length:35},()=>flake())}
+size();fill();addEventListener("resize",size);
+$("toggle").onclick=()=>on=!on;
+$("storm").onclick=()=>{storm=300;on=true};
+addEventListener("pointermove",e=>target=(e.clientX/W-.5)*3);
+addEventListener("pointerdown",e=>{for(let i=0;i<6;i++){const f=flake(e.clientX,e.clientY),a=i/14*6.28;f.vx=Math.cos(a)*4;f.vy=Math.sin(a)*4;flakes.push(f)}});
+(function draw(){x.clearRect(0,0,W,H);
+if(on){wind+=(target+(storm?5:0)-wind)*.02;if(storm)storm--;
+x.fillStyle=document.documentElement.dataset.theme=="dark"?"#fff":"#9aa9bd";
+flakes=flakes.filter(f=>{f.p+=.02;f.vx*=.95;f.vy*=.95;
+f.x+=wind*f.r/2+Math.sin(f.p)*.5+f.vx;f.y+=f.r*(storm?1.2:.4)+f.vy;
+if(f.y>H+5){if(f.extra)return false;f.y=-5}
+f.x=(f.x+W)%W;x.globalAlpha=.3+f.r/6;x.beginPath();if(f.r>3.3){x.strokeStyle=x.fillStyle;x.lineWidth=1;for(let k=0;k<3;k++){const a=f.p/2+k*1.047,dx=Math.cos(a)*f.r*2,dy=Math.sin(a)*f.r*2;x.moveTo(f.x-dx,f.y-dy);x.lineTo(f.x+dx,f.y+dy)}x.stroke()}else{x.arc(f.x,f.y,f.r*.8,0,6.3);x.fill()}return true})}
+requestAnimationFrame(draw)})();
+
+if("IntersectionObserver" in window){document.documentElement.classList.add("js");
+const links=[...document.querySelectorAll("nav a")];
+const show=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.1});
+const spy=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle("on",l.hash=="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("section").forEach(x=>{show.observe(x);spy.observe(x)})}
+
+const card=$("card"),flip=()=>card.classList.toggle("flip");
+card.onclick=e=>{if(!e.target.closest("a"))flip()};card.onkeydown=e=>{if(e.target!==card)return;if(e.key=="Enter"||e.key==" "){e.preventDefault();flip()}};
+let tx=0,ty=0,cx=0,cy=0;
+addEventListener("pointermove",e=>{tx=(e.clientX/innerWidth-.5)*24;ty=(.4-e.clientY/innerHeight)*12});
+(function tilt(){cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;card.style.setProperty("--ry",cx+"deg");card.style.setProperty("--rx",cy+"deg");requestAnimationFrame(tilt)})();
+
+const hi=document.querySelector('header [data-t="hello"]');
+if(hi&&hi.animate&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+const r=hi.getBoundingClientRect(),dy=innerHeight/2-(r.top+r.height/2),k=Math.min(2.4,(innerWidth-24)/r.width);
+const big="translateY("+dy+"px) scale("+k+")";
+hi.animate([{transform:big,opacity:0},{transform:big,opacity:1,offset:.14},{transform:big,opacity:1,offset:.69},{transform:"none",opacity:1}],{duration:2900,easing:"ease-in-out"});
+document.querySelectorAll("header>:not([data-t=hello]),#top,nav").forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:700,delay:2300,fill:"backwards"}))}
+</script>
+</body>
+</html>
